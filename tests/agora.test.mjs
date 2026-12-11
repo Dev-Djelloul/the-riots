@@ -286,7 +286,7 @@ test("Agora renvoie une erreur explicite si OpenRouter échoue", async () => {
       request: makeRequest({ articles: [article] }),
       env: { OPENROUTER_API_KEY: "test-secret" },
     });
-    assert.equal(response.status, 502);
+    assert.equal(response.status, 503);
     assert.match((await response.json()).error, /réponse/i);
   } finally {
     console.error = originalError;
@@ -320,7 +320,7 @@ test("Agora remonte une erreur OpenRouter sans exposer de détail sensible", asy
       request: makeRequest({ articles: [article] }),
       env: { OPENROUTER_API_KEY: "test-secret" },
     });
-    assert.equal(response.status, 502);
+    assert.equal(response.status, 503);
     assert.match((await response.json()).error, /OpenRouter/);
   } finally {
     globalThis.fetch = originalFetch;

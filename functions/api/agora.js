@@ -202,7 +202,7 @@ export async function onRequestPost({ request, env } = {}) {
         },
         ],
       }),
-      signal: AbortSignal.timeout(35_000),
+      signal: AbortSignal.timeout(75_000),
     });
     if (!response.ok) {
       console.warn(JSON.stringify({
@@ -210,7 +210,7 @@ export async function onRequestPost({ request, env } = {}) {
         status: response.status,
         requestId: response.headers.get("x-request-id") || response.headers.get("x-openrouter-request-id"),
       }));
-      return jsonError("OpenRouter n’a pas pu traiter la demande. Réessaie dans un instant.", 502);
+      return jsonError("OpenRouter n’a pas pu traiter la demande. Réessaie dans un instant.", 503);
     }
     const result = await response.json();
     const choice = result?.choices?.[0];
@@ -261,6 +261,8 @@ export async function onRequestPost({ request, env } = {}) {
     });
   } catch (error) {
     console.error(JSON.stringify({ event: "agora_unavailable", message: String(error).slice(0, 120) }));
-    return jsonError("Agora n’a pas pu préparer la réponse. Réessaie dans un instant.", 502);
+    return jsonError(error?.name === "TimeoutError"
+      ? "Agora a mis trop de temps à répondre. Réessaie, ou décoche la recherche Web."
+      : "Agora n’a pas pu préparer la réponse. Réessaie dans un instant.", 503);
   }
 }
