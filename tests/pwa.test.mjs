@@ -138,7 +138,7 @@ test("Agora translates recent articles with an owl icon and linked citations", a
   assert.doesNotMatch(api, /getArchiveDay/);
   assert.match(api, /X-OpenRouter-Title/);
   assert.match(api, /OPENROUTER_APP_URL/);
-  assert.match(api, /max_tokens:\s*3_000/);
+  assert.match(api, /max_tokens:\s*6_000/);
   assert.match(api, /incomplete:\s*choice\?\.finish_reason === "length"/);
   assert.match(api, /model: result\?\.model/);
   assert.match(app, /webSearch: agoraWebSearch\.checked/);

@@ -53,7 +53,7 @@ test("Agora résume uniquement le lot soumis et renvoie les références citées
     assert.equal(response.status, 200);
     assert.equal(requestUrl, "https://openrouter.ai/api/v1/chat/completions");
     assert.equal(sent.model, "deepseek/deepseek-v4.1-flash");
-    assert.equal(sent.max_tokens, 3_000);
+    assert.equal(sent.max_tokens, 6_000);
     assert.deepEqual(sent.reasoning, { effort: "low" });
     assert.deepEqual(sent.tools, [{
       type: "openrouter:web_search",
