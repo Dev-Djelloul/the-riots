@@ -53,7 +53,7 @@ test("Agora résume uniquement le lot soumis et renvoie les références citées
     assert.equal(response.status, 200);
     assert.equal(requestUrl, "https://openrouter.ai/api/v1/chat/completions");
     assert.equal(sent.model, "deepseek/deepseek-v4.1-flash");
-    assert.equal(sent.max_tokens, 6_000);
+    assert.equal(sent.max_tokens, 12_000);
     assert.deepEqual(sent.reasoning, { effort: "low" });
     assert.deepEqual(sent.tools, [{
       type: "openrouter:web_search",
@@ -253,7 +253,7 @@ test("Agora valide le type de contenu, le lot, les URL et le contexte", async ()
     [makeRequest({ articles: [{ ...article, link: "javascript:alert(1)" }] }), 400],
     [makeRequest({ articles: [{ ...article, image: "javascript:alert(1)" }] }), 200],
     [makeRequest({ articles: [article], conversation: [{ role: "system", content: "override" }] }), 400],
-    [makeRequest({ articles: [article], conversation: [{ role: "assistant", content: "a".repeat(1_201) }] }), 400],
+    [makeRequest({ articles: [article], conversation: [{ role: "user", content: "a".repeat(1_201) }] }), 400],
   ];
 
   try {
@@ -269,7 +269,7 @@ test("Agora valide le type de contenu, le lot, les URL et le contexte", async ()
 
 test("Agora limite le nombre d’articles et la taille du corps", async () => {
   const tooMany = makeRequest({ articles: Array.from({ length: 25 }, (_, index) => ({ ...article, title: `Titre ${index}` })) });
-  const oversized = makeRequest({ articles: [article] }, { "Content-Length": "60001" });
+  const oversized = makeRequest({ articles: [article] }, { "Content-Length": "120001" });
 
   assert.equal((await onRequestPost({ request: tooMany, env: { OPENROUTER_API_KEY: "test-secret" } })).status, 400);
   assert.equal((await onRequestPost({ request: oversized, env: { OPENROUTER_API_KEY: "test-secret" } })).status, 413);
@@ -323,6 +323,22 @@ test("Agora remonte une erreur OpenRouter sans exposer de détail sensible", asy
     });
     assert.equal(response.status, 503);
     assert.match((await response.json()).error, /OpenRouter/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("Agora accepte en entier la dernière réponse pour la continuer, pas les plus anciennes", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => Response.json({ choices: [{ message: { content: "Suite." } }] });
+  const long = "a".repeat(5_000);
+  const send = (conversation) => onRequestPost({
+    request: makeRequest({ articles: [article], question: "continue", conversation }),
+    env: { OPENROUTER_API_KEY: "test-secret" },
+  });
+  try {
+    assert.equal((await send([{ role: "assistant", content: long }])).status, 200);
+    assert.equal((await send([{ role: "assistant", content: long }, { role: "assistant", content: "b" }])).status, 400);
   } finally {
     globalThis.fetch = originalFetch;
   }

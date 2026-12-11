@@ -2593,7 +2593,10 @@ async function askAgora(question = "") {
         webSearch: agoraWebSearch.checked,
         archiveDate,
         archiveUnavailable,
-        conversation: agoraConversation.slice(-6).map(({ role, content }) => ({ role, content: content.slice(0, 1_200) })),
+        conversation: agoraConversation.slice(-6).map(({ role, content }, index, messages) => ({
+          role,
+          content: content.slice(0, role === "assistant" && index === messages.length - 1 ? 40_000 : 1_200),
+        })),
       }),
     });
     let payload;
