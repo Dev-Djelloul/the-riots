@@ -181,6 +181,8 @@ export async function onRequestPost({ request, env } = {}) {
       body: JSON.stringify({
         model: OPENROUTER_MODEL,
         max_tokens: 3_000,
+        // Sans limite, certains modèles dépensent tout le budget à raisonner et ne répondent rien.
+        reasoning: { effort: "low" },
         temperature: 0.2,
         ...(body?.webSearch === false ? {} : { tools: [{
           type: "openrouter:web_search",

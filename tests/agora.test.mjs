@@ -54,6 +54,7 @@ test("Agora résume uniquement le lot soumis et renvoie les références citées
     assert.equal(requestUrl, "https://openrouter.ai/api/v1/chat/completions");
     assert.equal(sent.model, "openrouter/auto");
     assert.equal(sent.max_tokens, 3_000);
+    assert.deepEqual(sent.reasoning, { effort: "low" });
     assert.deepEqual(sent.tools, [{
       type: "openrouter:web_search",
       parameters: { max_uses: 2, max_total_results: 8, search_context_size: "medium" },
