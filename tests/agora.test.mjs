@@ -52,7 +52,7 @@ test("Agora résume uniquement le lot soumis et renvoie les références citées
 
     assert.equal(response.status, 200);
     assert.equal(requestUrl, "https://openrouter.ai/api/v1/chat/completions");
-    assert.equal(sent.model, "openrouter/auto");
+    assert.equal(sent.model, "deepseek/deepseek-v4.1-flash");
     assert.equal(sent.max_tokens, 3_000);
     assert.deepEqual(sent.reasoning, { effort: "low" });
     assert.deepEqual(sent.tools, [{
@@ -80,7 +80,7 @@ test("Agora résume uniquement le lot soumis et renvoie les références citées
       image: article.image,
     }]);
     assert.equal(response.headers.get("Cache-Control"), "no-store");
-    assert.equal(payload.model, "openrouter/auto");
+    assert.equal(payload.model, "deepseek/deepseek-v4.1-flash");
   } finally {
     globalThis.fetch = originalFetch;
   }
@@ -171,7 +171,7 @@ test("Agora reçoit les archives déjà chargées sans rechercher dans deux serv
     const payload = await response.json();
     assert.equal(response.status, 200);
     assert.equal(requestCount, 1);
-    assert.equal(completionRequest.model, "openrouter/auto");
+    assert.equal(completionRequest.model, "deepseek/deepseek-v4.1-flash");
     assert.equal(completionRequest.tools, undefined);
     assert.match(completionRequest.messages.at(-1).content, new RegExp(archiveDate));
     assert.match(completionRequest.messages.at(-1).content, new RegExp(archiveTitle));

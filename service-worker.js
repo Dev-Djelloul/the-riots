@@ -1,4 +1,4 @@
-const SHELL_CACHE = "veille-shell-v39";
+const SHELL_CACHE = "veille-shell-v40";
 const FEED_CACHE = "veille-feed-v2";
 const SHELL_FILES = [
   "/",

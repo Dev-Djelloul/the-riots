@@ -1,5 +1,5 @@
 const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
-const OPENROUTER_MODEL = "openrouter/auto";
+const OPENROUTER_MODEL = "deepseek/deepseek-v4.1-flash";
 const OPENROUTER_APP_URL = "https://the-riots.digitalblueskye.com";
 const MAX_BODY_BYTES = 60_000;
 const MAX_ARTICLES = 24;
