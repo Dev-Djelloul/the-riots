@@ -1,8 +1,8 @@
-# Veille
+# The Riots
 
-Veille est une application web française de veille éditoriale. Elle agrège des articles provenant de flux RSS et Atom, relie les mentions géographiques aux départements et communes de France métropolitaine, et suit les actualités de mobilisation dans 48 pays d’Europe.
+The Riots est une application web française de veille éditoriale. Elle agrège des articles provenant de flux RSS et Atom, relie les mentions géographiques aux départements et communes de France métropolitaine, et suit les actualités de mobilisation dans 48 pays d’Europe.
 
-> Veille relaie des articles publiés par les médias référencés et attribue chaque contenu à sa source d’origine. Les catégories et regroupements sont générés automatiquement à partir des mots-clés ; la carte ne place que les lieux associés à un indice textuel d’événement, à vérifier. La sélection dépend des flux disponibles et ne représente pas l’ensemble de la couverture médiatique. Manifestations et émeutes sont des catégories distinctes.
+> The Riots relaie des articles publiés par les médias référencés et attribue chaque contenu à sa source d’origine. Les catégories et regroupements sont générés automatiquement à partir des mots-clés ; la carte ne place que les lieux associés à un indice textuel d’événement, à vérifier. La sélection dépend des flux disponibles et ne représente pas l’ensemble de la couverture médiatique. Manifestations et émeutes sont des catégories distinctes.
 
 ## Fonctionnalités
 
@@ -20,7 +20,7 @@ Veille est une application web française de veille éditoriale. Elle agrège de
 - Jusqu’à cinq flux RSS/Atom personnels sécurisés en HTTPS, enregistrés uniquement dans le navigateur et agrégés lors des actualisations ; les flux sont filtrés par les mots-clés de veille. Les flux personnalisés sont transmis en requête non mise en cache et les redirections ne sont pas suivies.
 - Graphique de tendances quotidiennes par pays, filtrable par sujet et sur 7 ou 30 jours. Il s’appuie sur les articles actuellement disponibles, pas sur une archive exhaustive.
 - Liste « À lire plus tard » persistante dans le navigateur, conservée localement même après la disparition d’un article des flux.
-- Alertes personnalisées par ville/mot-clé et pays facultatif, avec notifications navigateur sur action explicite. Les alertes se déclenchent lorsque Veille est ouverte et récupère de nouveaux articles ; elles ne fonctionnent pas en arrière-plan. Sur iPhone/iPad, les notifications web nécessitent d’ajouter Veille à l’écran d’accueil et de l’ouvrir depuis son icône.
+- Alertes personnalisées par ville/mot-clé et pays facultatif, avec notifications navigateur sur action explicite. Les alertes se déclenchent lorsque The Riots est ouverte et récupère de nouveaux articles ; elles ne fonctionnent pas en arrière-plan. Sur iPhone/iPad, les notifications web nécessitent d’ajouter The Riots à l’écran d’accueil et de l’ouvrir depuis son icône.
 - Agora, assistant IA de veille qui répond aux demandes libres, traduit les articles, les analyse avec la recherche Web d’OpenRouter ou consulte les archives pour une date choisie. Le modèle `openrouter/auto` sélectionne le modèle adapté à chaque demande ; l’interface affiche le modèle réellement utilisé. La recherche Web est activée par défaut et peut être désactivée dans la fenêtre. Les suggestions rapides sont compactes ; les titres mis en évidence sont colorés et les citations Web présentent les métadonnées disponibles (extrait ou image) dans leur aperçu, sans téléchargement serveur depuis les sites cités. Les réponses passent par OpenRouter et nécessitent le secret Cloudflare Pages `OPENROUTER_API_KEY` ; l’utilisation du service peut être facturée par OpenRouter. Agora peut se tromper : vérifie les sources originales.
 - Recherche quotidienne GNews par pays et dans les langues disponibles ; titres et extraits affichés dans leur langue d’origine, sans traduction automatique.
 - Fil visuel de jusqu’à six articles illustrés par une image fournie dans leur flux RSS.
@@ -182,7 +182,7 @@ Sans identifiants API, Facebook, Instagram et TikTok affichent les limites d’a
 
 Ne jamais ajouter de secret au dépôt ni le transmettre dans une commande ou un journal. Après modification d’un secret Cloudflare, vérifier le déploiement associé.
 
-En développement local, mettre les identifiants dans `.dev.vars` (fichier local ignoré par Git), puis lancer Pages avec Wrangler. L’API Meta requiert l’accès Page Public Content Access pour les pages non gérées ; la recherche Instagram par hashtag demande un compte professionnel lié et des permissions appropriées ; la Research API TikTok est réservée aux projets de recherche approuvés. Veille n’effectue aucun scraping de ces plateformes.
+En développement local, mettre les identifiants dans `.dev.vars` (fichier local ignoré par Git), puis lancer Pages avec Wrangler. L’API Meta requiert l’accès Page Public Content Access pour les pages non gérées ; la recherche Instagram par hashtag demande un compte professionnel lié et des permissions appropriées ; la Research API TikTok est réservée aux projets de recherche approuvés. The Riots n’effectue aucun scraping de ces plateformes.
 
 ## Déploiement Cloudflare Pages
 
@@ -199,7 +199,7 @@ Après le déploiement, vérifier la page de production, les routes `/api/veille
 
 ## Domaine personnalisé
 
-Le domaine personnalisé de Veille est [the-riots.digitalblueskye.com](https://the-riots.digitalblueskye.com), associé au projet Pages `the-riots` dans **Workers & Pages → `the-riots` → Custom domains**. L’URL `pages.dev` du déploiement et le domaine personnalisé peuvent servir les mêmes fichiers ; si leur affichage diffère temporairement, vérifier d’abord le cache du navigateur et la mise à jour du service worker avant de conclure à un déploiement manquant.
+Le domaine personnalisé de The Riots est [the-riots.digitalblueskye.com](https://the-riots.digitalblueskye.com), associé au projet Pages `the-riots` dans **Workers & Pages → `the-riots` → Custom domains**. L’URL `pages.dev` du déploiement et le domaine personnalisé peuvent servir les mêmes fichiers ; si leur affichage diffère temporairement, vérifier d’abord le cache du navigateur et la mise à jour du service worker avant de conclure à un déploiement manquant.
 
 Pour configurer ou réparer ce domaine, l’associer d’abord au projet Pages dans Cloudflare plutôt que de créer uniquement un enregistrement CNAME à la main. Cloudflare gère alors le DNS et le certificat selon la configuration du domaine. Référence : [Domaines personnalisés Cloudflare Pages](https://developers.cloudflare.com/pages/configuration/custom-domains/).
 

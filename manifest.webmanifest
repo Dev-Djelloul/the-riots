@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "Veille — événements en France et en Europe",
-  "short_name": "Veille",
+  "name": "The Riots — événements en France et en Europe",
+  "short_name": "The Riots",
   "description": "Veille éditoriale des événements évoqués dans les médias en France et en Europe, avec sources et limites clairement indiquées.",
   "lang": "fr-FR",
   "start_url": "/",

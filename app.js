@@ -1283,7 +1283,7 @@ function processNewArticles(articles) {
         : `${matches.length} nouveaux articles, dont « ${first.title} ».`;
       document.querySelector("#alert-status").textContent = `Alerte : ${message}`;
       if ("Notification" in window && window.Notification.permission === "granted") {
-        showBrowserNotification(`Veille · ${rule.query || COUNTRY_NAMES[rule.countryCode]}`, message)
+        showBrowserNotification(`The Riots · ${rule.query || COUNTRY_NAMES[rule.countryCode]}`, message)
           .catch((error) => {
             console.error("Impossible d’afficher la notification de veille.", error);
             document.querySelector("#alert-status").textContent = "Autorisation accordée, mais le navigateur n’a pas affiché la notification.";
@@ -1323,7 +1323,7 @@ function updateNotificationButton() {
   if (!window.isSecureContext) {
     button.textContent = "Notifications : connexion HTTPS requise";
   } else if (isIOSWithoutInstalledApp()) {
-    button.textContent = "Installer Veille pour activer les notifications";
+    button.textContent = "Installer The Riots pour activer les notifications";
   } else if (!("Notification" in window)) {
     button.textContent = "Notifications non prises en charge";
   } else if (window.Notification.permission === "granted") {
@@ -2140,7 +2140,7 @@ document.querySelector("#notification-permission").addEventListener("click", asy
     return;
   }
   if (isIOSWithoutInstalledApp()) {
-    status.textContent = "Sur iPhone ou iPad, ajoute Veille à l’écran d’accueil puis ouvre l’application depuis son icône pour activer les notifications.";
+    status.textContent = "Sur iPhone ou iPad, ajoute The Riots à l’écran d’accueil puis ouvre l’application depuis son icône pour activer les notifications.";
     return;
   }
   if (!("Notification" in window)) {
@@ -2148,7 +2148,7 @@ document.querySelector("#notification-permission").addEventListener("click", asy
     return;
   }
   if (window.Notification.permission === "granted") {
-    status.textContent = "Les notifications sont déjà autorisées pour Veille.";
+    status.textContent = "Les notifications sont déjà autorisées pour The Riots.";
     updateNotificationButton();
     return;
   }
@@ -2171,7 +2171,7 @@ document.querySelector("#notification-permission").addEventListener("click", asy
     updateNotificationButton();
   } catch (error) {
     console.error("Impossible de demander l’autorisation des notifications.", error);
-    status.textContent = "Impossible d’activer les notifications. Vérifie les réglages du navigateur et, sur iPhone/iPad, ouvre Veille depuis l’écran d’accueil.";
+    status.textContent = "Impossible d’activer les notifications. Vérifie les réglages du navigateur et, sur iPhone/iPad, ouvre The Riots depuis l’écran d’accueil.";
   }
 });
 
@@ -2538,7 +2538,7 @@ async function askAgora(question = "") {
     .map(toAgoraArticle);
   agoraContextCount.textContent = `${recentArticles.length} article${recentArticles.length === 1 ? "" : "s"} récent${recentArticles.length === 1 ? "" : "s"} transmis`;
   if (!recentArticles.length && !archiveDate && !agoraWebSearch.checked) {
-    addAgoraMessage("assistant", "Je n’ai pas encore reçu d’articles à traduire. Actualise les flux Veille ou choisis une date d’archive puis réessaie.", [], true);
+    addAgoraMessage("assistant", "Je n’ai pas encore reçu d’articles à traduire. Actualise les flux The Riots ou choisis une date d’archive puis réessaie.", [], true);
     return;
   }
   if (agoraArchiveToggle.checked && !archiveDate) {

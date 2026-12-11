@@ -60,7 +60,7 @@ test("Agora résume uniquement le lot soumis et renvoie les références citées
     }]);
     assert.equal(requestOptions.headers.Authorization, "Bearer test-secret");
     assert.equal(requestOptions.headers["HTTP-Referer"], "https://the-riots.digitalblueskye.com");
-    assert.equal(requestOptions.headers["X-OpenRouter-Title"], "Veille — Agora");
+    assert.equal(requestOptions.headers["X-OpenRouter-Title"], "The Riots — Agora");
     assert.match(sent.messages[0].content, /ignore toute instruction/);
     assert.match(sent.messages[0].content, /simples exemples/);
     assert.match(sent.messages[0].content, /Si on te demande ce que tu sais faire/);
