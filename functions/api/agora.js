@@ -216,6 +216,14 @@ export async function onRequestPost({ request, env } = {}) {
     const choice = result?.choices?.[0];
     const completion = choice?.message?.content;
     if (typeof completion !== "string" || !completion.trim()) {
+      console.warn(JSON.stringify({
+        event: "agora_empty_completion",
+        model: result?.model,
+        finishReason: choice?.finish_reason,
+        errorCode: result?.error?.code || choice?.error?.code,
+        completionTokens: result?.usage?.completion_tokens,
+        reasoningTokens: result?.usage?.completion_tokens_details?.reasoning_tokens,
+      }));
       throw new Error("OpenRouter response unreadable");
     }
     const answer = completion.trim().replace(/\[(\d{1,2})\]/g, (citation, value) => (
